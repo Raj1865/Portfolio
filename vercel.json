@@ -4,6 +4,12 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "rajkokate.vercel.app" }],
+      "destination": "https://rajkokate.tech/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "rajkokate.vercel.app" }],
       "destination": "https://rajkokate.tech/:path*",
