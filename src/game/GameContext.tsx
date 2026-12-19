@@ -19,14 +19,25 @@ export function GameProvider({ children }: { children: ReactNode }) {
   const [score, setScore] = useState(0);
   const [coins, setCoins] = useState(0);
   const [crates, setCrates] = useState<string[]>([]);
-  const [soundOn, setSoundOn] = useState(readSound);
+  // start "on" so server and client HTML match, then read the saved choice
+  const [soundOn, setSoundOn] = useState(true);
+  const soundLoaded = useRef(false);
   const [popups, setPopups] = useState<Popup[]>([]);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const idRef = useRef(0);
   const soundRef = useRef(soundOn);
 
   useEffect(() => {
+    const id = requestAnimationFrame(() => setSoundOn(readSound()));
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  useEffect(() => {
     soundRef.current = soundOn;
+    if (!soundLoaded.current) {
+      soundLoaded.current = true;
+      return;
+    }
     try {
       localStorage.setItem(SOUND_KEY, soundOn ? 'on' : 'off');
     } catch {

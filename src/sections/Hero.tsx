@@ -73,7 +73,7 @@ export default function Hero() {
             <span className="dot-live" aria-hidden="true" /> PLAYER 1 · OPEN TO <span className="hide-xs">FULL-TIME </span>ROLES
           </p>
           <h1 className="hero-title reveal" id="hero-title">
-            Hi, I'm <span className="px-word">RAJ.</span>
+            Hi, I'm <span className="px-word">RAJ<span className="sr-only"> Kokate</span>.</span>
             <span className="hero-line">I build intelligent systems &amp; ship them.</span>
           </h1>
           <p className="hero-sub reveal">

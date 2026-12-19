@@ -3,22 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>Raj Kokate · Software Engineer (Full-Stack · AI/ML) · RAJ.EXE</title>
+    <title>Raj Kokate | Software Engineer · Full-Stack &amp; AI/ML Developer</title>
     <meta
       name="description"
-      content="Raj Kokate: final-year B.Tech IT at VIT Vellore building full-stack, Android and AI/ML systems. Hackathon winner, published researcher and patent co-inventor. A playable, arcade-style portfolio."
+      content="Raj Kokate is a software engineer and final-year B.Tech IT student at VIT Vellore building full-stack, Android and AI/ML systems. Hackathon winner, published researcher and co-inventor on three Indian patent applications."
     />
     <meta name="author" content="Raj Kokate" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#15120f" />
     <meta name="color-scheme" content="light" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="canonical" href="https://rajkokate.tech/" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://rajkokate.tech/" />
-    <meta property="og:title" content="Raj Kokate · Software Engineer (Full-Stack · AI/ML)" />
+    <meta property="og:title" content="Raj Kokate | Software Engineer · Full-Stack &amp; AI/ML" />
+    <meta property="og:site_name" content="Raj Kokate" />
+    <meta property="og:locale" content="en_IN" />
     <meta
       property="og:description"
       content="Hackathon winner, published researcher and patent co-inventor. Explore projects, trophies and a playable mini game."
@@ -28,39 +33,55 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="RAJ.EXE, the arcade-style portfolio of Raj Kokate" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Raj Kokate · Software Engineer (Full-Stack · AI/ML)" />
+    <meta name="twitter:title" content="Raj Kokate | Software Engineer · Full-Stack &amp; AI/ML" />
     <meta name="twitter:description" content="A playable, arcade-style portfolio: projects, trophies and a mini game." />
     <meta name="twitter:image" content="https://rajkokate.tech/og-image.png" />
 
-    <link rel="preload" as="image" href="/assets/portrait-720.webp" type="image/webp" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Raj Kokate",
-        "url": "https://rajkokate.tech/",
-        "jobTitle": "Software Engineer",
-        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Vellore Institute of Technology" },
-        "address": { "@type": "PostalAddress", "addressLocality": "Indore", "addressRegion": "Madhya Pradesh", "addressCountry": "IN" },
-        "sameAs": ["https://github.com/Raj1865", "https://www.linkedin.com/in/raj-kokate"]
+        "@graph": [
+          {
+            "@type": "ProfilePage",
+            "@id": "https://rajkokate.tech/#profile",
+            "url": "https://rajkokate.tech/",
+            "name": "Raj Kokate | Software Engineer",
+            "inLanguage": "en",
+            "dateModified": "2026-12-20",
+            "mainEntity": { "@id": "https://rajkokate.tech/#person" }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://rajkokate.tech/#person",
+            "name": "Raj Kokate",
+            "givenName": "Raj",
+            "familyName": "Kokate",
+            "url": "https://rajkokate.tech/",
+            "image": "https://rajkokate.tech/assets/portrait-1200.webp",
+            "email": "mailto:rajkokater@gmail.com",
+            "jobTitle": "Software Engineer",
+            "description": "Software engineer and B.Tech IT student at VIT Vellore building full-stack, Android and AI/ML systems.",
+            "alumniOf": { "@type": "CollegeOrUniversity", "name": "Vellore Institute of Technology", "sameAs": "https://vit.ac.in/" },
+            "address": { "@type": "PostalAddress", "addressLocality": "Indore", "addressRegion": "Madhya Pradesh", "addressCountry": "IN" },
+            "knowsAbout": ["Full-stack development", "Android development", "Machine learning", "Artificial intelligence", "Federated learning", "Natural language processing", "Java", "Python", "JavaScript", "Node.js", "React", "MongoDB"],
+            "award": ["1st place, Proctor-Proctee Hackathon, VIT (2026)", "Medhavi Chatra Laptop Yojana Scholarship, Government of Madhya Pradesh"],
+            "sameAs": ["https://github.com/Raj1865", "https://www.linkedin.com/in/raj-kokate"]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://rajkokate.tech/#website",
+            "url": "https://rajkokate.tech/",
+            "name": "Raj Kokate",
+            "alternateName": "RAJ.EXE",
+            "publisher": { "@id": "https://rajkokate.tech/#person" }
+          }
+        ]
       }
     </script>
   </head>
   <body>
-    <noscript>
-      <div style="padding: 2rem; font-family: system-ui, sans-serif">
-        <h1>Raj Kokate</h1>
-        <p>Software Engineer (Full-Stack · AI/ML), B.Tech IT at VIT Vellore.</p>
-        <p>
-          <a href="mailto:rajkokater@gmail.com">rajkokater@gmail.com</a> ·
-          <a href="https://github.com/Raj1865">GitHub</a> ·
-          <a href="https://www.linkedin.com/in/raj-kokate">LinkedIn</a> ·
-          <a href="/Raj_Kokate_Resume.pdf">Resume (PDF)</a>
-        </p>
-        <p>This site is an interactive game and needs JavaScript for the full experience.</p>
-      </div>
-    </noscript>
+    <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
