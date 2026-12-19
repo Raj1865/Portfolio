@@ -1,6 +1,6 @@
 # RAJ.EXE: Raj Kokate's playable portfolio
 
-Live at **https://rajkokate.vercel.app**
+Live at **https://rajkokate.tech**
 
 An arcade-style portfolio built from scratch with React 19, TypeScript and Vite, with a hand-written canvas mini game ("Bug Run") and a lazy-loaded Three.js hero scene.
 
