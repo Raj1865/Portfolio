@@ -876,13 +876,17 @@ kbd {
 @keyframes bg-pulse { from { transform: scale(0.85); opacity: 0.7; } to { transform: scale(1.1); opacity: 1; } }
 @keyframes bg-ring { 0% { transform: scale(0.3); opacity: 0; } 12% { opacity: 1; } 100% { transform: scale(4.2); opacity: 0; } }
 
-@media (max-width: 640px) {
-  .bg .m-hide { display: none; }
-  /* keep hero clouds in the strip between the HUD and the badge so they never cross the headline */
+/* single-column hero: keep clouds in the strip between the HUD and the badge so they never cross the headline */
+@media (max-width: 900px) {
+  .hero-copy { position: relative; z-index: 1; }
   .bg-hero .bg-cloud { top: calc(var(--hud-h) + 6px); }
   .bg-hero .bg-cloud svg { width: 84px; height: auto; }
   .bg-hero .bg-cloud + .bg-cloud { top: calc(var(--hud-h) + 12px); }
   .bg-hero .bg-cloud + .bg-cloud svg { width: 58px; }
+  .bg-hero .bg-cloud.m-hide { display: none; }
+}
+@media (max-width: 640px) {
+  .bg .m-hide { display: none; }
   .hero-sun { width: 64%; top: -9%; right: -8%; }
   .bg-floor { height: 30%; }
 }
