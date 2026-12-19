@@ -1,82 +1,119 @@
-const QUESTS = [
-  {
-    status: 'cleared', diff: '★★★★★',
-    title: 'ThermaFL',
-    desc: 'Final Year Project. A federated learning approach for thermal imaging and advanced data analysis.',
-    stack: 'PYTHON',
-    link: 'https://github.com/Raj1865/ThermaFL',
-  },
-  {
-    status: 'cleared', diff: '★★★★',
-    title: 'Academic Burnout Prediction',
-    desc: 'Machine learning model predicting student burnout utilizing behavioral and academic metrics for early intervention.',
-    stack: 'JAVASCRIPT · ML',
-    link: 'https://github.com/Raj1865/Burnout_Prediction',
-  },
-  {
-    status: 'cleared', diff: '★★★★',
-    title: 'Depression Detector',
-    desc: 'NLP-driven tool designed to analyze and detect early signs of depression from textual inputs.',
-    stack: 'PYTHON · NLP',
-    link: 'https://github.com/Raj1865/Depression_Predictor',
-  },
-  {
-    status: 'cleared', diff: '★★★',
-    title: 'Anugrah',
-    desc: 'Responsive donation platform allowing users to submit item details, location, and images with secure authentication.',
-    stack: 'HTML · CSS · JS',
-    link: 'https://github.com/Raj1865/Anugrah',
-  },
-  {
-    status: 'cleared', diff: '★★★★★',
-    title: 'Safe Chain',
-    desc: 'Unified women\'s safety platform for filing complaints, SOS alerts, and secure routing with zero-knowledge proof.',
-    stack: 'JAVA · BLOCKCHAIN',
-    link: 'https://github.com/Raj1865/SafeChain',
-  },
-  {
-    status: 'cleared', diff: '★★★',
-    title: 'Banking Transaction App',
-    desc: 'Secure and scalable banking application built for handling transactions efficiently.',
-    stack: 'JAVA',
-    link: 'https://github.com/Raj1865/BankingTransactionApp',
-  },
-];
+import SectionHeader from '../components/SectionHeader';
+import LootCrate from '../components/LootCrate';
+import { MAIN_QUESTS, PROFILE, SIDE_QUESTS } from '../data/content';
+import { useGame } from '../game/useGame';
+import SectionBg from '../components/SectionBg';
+
+function Ext() {
+  return (
+    <svg width="10" height="10" viewBox="0 0 5 5" shapeRendering="crispEdges" aria-hidden="true">
+      <rect x="1" y="0" width="4" height="1" fill="currentColor" />
+      <rect x="4" y="0" width="1" height="4" fill="currentColor" />
+      <rect x="3" y="1" width="1" height="1" fill="currentColor" />
+      <rect x="2" y="2" width="1" height="1" fill="currentColor" />
+      <rect x="1" y="3" width="1" height="1" fill="currentColor" />
+      <rect x="0" y="4" width="1" height="1" fill="currentColor" />
+    </svg>
+  );
+}
 
 export default function Projects() {
+  const { play } = useGame();
   return (
-    <section id="projects">
-      <div className="section-tag reveal">WORLD 2-1 · QUEST LOG</div>
-      <h2 className="title reveal">Completed<br /><span className="hl">quests</span></h2>
-      <p className="subtitle reveal">
-        Every quest shipped, every loot drop documented. Difficulty rated in
-        stars, bugs rated in tears (redacted).
-      </p>
+    <section id="projects" className="sec sec-blue" aria-labelledby="projects-title">
+      <SectionBg variant="projects" />
+      <div className="wrap">
+        <SectionHeader
+          id="projects-title"
+          tag="WORLD 3 · QUEST LOG"
+          title={
+            <>
+              Completed <span className="hl hl-yellow">quests</span>
+            </>
+          }
+          sub="Three main quests with real results, plus the side quests that taught me along the way."
+          aside={<LootCrate id="projects" />}
+        />
 
-      <div className="quest-grid">
-        {QUESTS.map((q) => (
-          <article className="quest reveal tilt" key={q.title}>
-            <a href={q.link} target="_blank" rel="noopener noreferrer" style={{ textDecoration: 'none', color: 'inherit', display: 'flex', flexDirection: 'column', height: '100%' }}>
-              <div className="qtop">
-                <span className={`qstatus ${q.status === 'cleared' ? 'cleared' : 'wip'}`}>
-                  {q.status === 'cleared' ? '✓ CLEARED' : '▶ IN PROGRESS'}
-                </span>
-                <span className="qdiff" title="Difficulty">{q.diff}</span>
+        <div className="quest-grid">
+          {MAIN_QUESTS.map((q, i) => (
+            <article className={`card quest reveal ${i === 0 ? 'featured' : ''}`} key={q.title}>
+              <div className="quest-top">
+                <span className={`badge badge-${q.badgeTone}`}>{q.badge}</span>
+                {q.metric && (
+                  <p className="quest-metric">
+                    <b>{q.metric.value}</b>
+                    <span>{q.metric.label}</span>
+                  </p>
+                )}
               </div>
-              <h3 style={{ textDecoration: 'underline', textDecorationThickness: '2px', textUnderlineOffset: '4px' }}>
-                {q.title} ↗
-              </h3>
-              <p style={{ flex: 1 }}>{q.desc}</p>
-              <div className="stack">{q.stack}</div>
+              <div className="quest-head">
+                <p className="quest-no">QUEST {String(i + 1).padStart(2, '0')}</p>
+                <h3>{q.title}</h3>
+                <p className="quest-subtitle">{q.subtitle}</p>
+              </div>
+              <p className="quest-summary">{q.summary}</p>
+              <ul className="quest-points">
+                {q.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <ul className="chips chips-sm" aria-label="Tech stack">
+                {q.stack.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+              <div className="quest-links">
+                {q.links.map((l) => (
+                  <a
+                    key={l.href}
+                    href={l.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="link-btn"
+                    onClick={() => play('click')}
+                  >
+                    {l.label} <Ext />
+                    <span className="sr-only"> (opens in a new tab)</span>
+                  </a>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <h3 className="sub-head reveal">SIDE QUESTS</h3>
+        <div className="side-grid">
+          {SIDE_QUESTS.map((s) => (
+            <a
+              key={s.title}
+              className="side-quest reveal"
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => play('click')}
+            >
+              <span className="side-title">
+                {s.title} <Ext />
+              </span>
+              <span className="side-desc">{s.desc}</span>
+              <span className="side-stack">{s.stack}</span>
+              <span className="sr-only"> (GitHub, opens in a new tab)</span>
             </a>
-          </article>
-        ))}
-      </div>
-      
-      <div style={{ textAlign: 'center', marginTop: '3rem' }} className="reveal">
-        <a href="https://github.com/Raj1865?tab=repositories" target="_blank" rel="noopener noreferrer" className="btn alt">
-          VIEW ALL REPOSITORIES
-        </a>
+          ))}
+        </div>
+
+        <div className="center reveal">
+          <a
+            href={`${PROFILE.github}?tab=repositories`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-yellow"
+            onClick={() => play('click')}
+          >
+            All repositories on GitHub
+          </a>
+        </div>
       </div>
     </section>
   );

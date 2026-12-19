@@ -1,73 +1,38 @@
-# React + TypeScript + Vite
+# RAJ.EXE: Raj Kokate's playable portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Live at **https://rajkokate.vercel.app**
 
-Currently, two official plugins are available:
+An arcade-style portfolio built from scratch with React 19, TypeScript and Vite, with a hand-written canvas mini game ("Bug Run") and a lazy-loaded Three.js hero scene.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Highlights
 
-## React Compiler
+- **Consistent game on every device:** fixed-timestep (120 Hz) physics, a scaled logical world and width-independent obstacle spawning give the same outcome on 60/90/120/144 Hz screens and on phone, tablet or desktop widths. The game auto-pauses when scrolled away or the tab is hidden.
+- **All content in one file:** every word on the site lives in `src/data/content.ts`.
+- **Fast:** self-hosted fonts, WebP portrait (79 KB, down from 7 MB), Three.js loaded only after first paint and skipped for reduced-motion users.
+- **Secure by default:** strict Content-Security-Policy and security headers in `vercel.json` (mirrored in `vite preview`), no third-party requests, no inline scripts, 0 known dependency vulnerabilities.
+- **Accessible:** semantic sections, skip link, keyboard-playable game, visible focus styles, `prefers-reduced-motion` support.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Scripts
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # typecheck + production build to dist/
+npm run preview    # serve dist/ with production security headers
+npm run lint
+npm run audit:prod # npm audit for runtime dependencies
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+  data/content.ts      all site copy (from the resume)
+  game/runner.ts       Bug Run engine (canvas, fixed timestep)
+  game/GameContext.tsx score, coins, loot crates, sound
+  components/          HUD, BonusStage, LootCrate, PixelArt, ThreeScene
+  sections/            Hero, Play, About, Skills, Projects, Trophies, Journey, Contact
+  art/sprites.ts       original pixel icons and sprites
+```
+
+© 2026 Raj Kokate. All rights reserved. See [LICENSE](LICENSE).

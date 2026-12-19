@@ -1,135 +1,137 @@
 import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { GameProvider, useGame } from './game/GameContext';
+import { GameProvider } from './game/GameContext';
+import { useGame } from './game/useGame';
+import { MARQUEE, PROFILE } from './data/content';
 import HUD from './components/HUD';
-import QuestionBlock from './components/QuestionBlock';
 import Hero from './sections/Hero';
+import Play from './sections/Play';
 import About from './sections/About';
 import Skills from './sections/Skills';
 import Projects from './sections/Projects';
+import Trophies from './sections/Trophies';
 import Journey from './sections/Journey';
 import Contact from './sections/Contact';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const MARQUEE = [
-  'AI ENGINEER', 'FULL-STACK DEV', 'SDE', 'PIXEL PERFECT', 'DESIGNER',
-  'COIN COLLECTOR', 'PROMPT WHISPERER', 'SHIPS ON TIME', 'PIPELINE STRATEGIES',
-];
-
 const KONAMI = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 
+/** Fade/slide elements in as they enter the viewport (once). */
+function useReveal() {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
+/** Toggle .is-live on sections near the viewport so off-screen backdrops stop animating. */
+function useLiveSections() {
+  useEffect(() => {
+    const els = Array.from(document.querySelectorAll<HTMLElement>('.hero, .sec'));
+    if (!('IntersectionObserver' in window)) {
+      els.forEach((el) => el.classList.add('is-live'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.classList.toggle('is-live', e.isIntersecting)),
+      { rootMargin: '120px 0px' },
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+}
+
 function Shell() {
-  const rootRef = useRef<HTMLDivElement>(null);
   const { toast, addScore, play } = useGame();
   const gameRef = useRef({ toast, addScore, play });
-  gameRef.current = { toast, addScore, play };
-
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      /* scroll reveals */
-      gsap.utils.toArray<HTMLElement>('.reveal').forEach((el) => {
-        gsap.to(el, {
-          opacity: 1, y: 0, duration: 0.7, ease: 'power2.out',
-          scrollTrigger: { trigger: el, start: 'top 88%' },
-        });
-      });
+    gameRef.current = { toast, addScore, play };
+  }, [toast, addScore, play]);
 
-      /* stat bars */
-      gsap.utils.toArray<HTMLElement>('.fill').forEach((bar) => {
-        ScrollTrigger.create({
-          trigger: bar, start: 'top 92%', once: true,
-          onEnter: () => {
-            gsap.to(bar, { width: `${bar.dataset.w}%`, duration: 1.4, ease: 'power2.out' });
-            const label = bar.closest('.stat-row')?.querySelector('[data-count]') as HTMLElement | null;
-            if (label) {
-              const target = Number(label.dataset.count);
-              const state = { v: 0 };
-              gsap.to(state, {
-                v: target, duration: 1.4, ease: 'power2.out',
-                onUpdate: () => { label.textContent = `${Math.round(state.v)}%`; },
-              });
-            }
-          },
-        });
-      });
+  useReveal();
+  useLiveSections();
 
-      /* chunky 3D tilt on cards */
-      gsap.utils.toArray<HTMLElement>('.tilt').forEach((card) => {
-        const move = (e: MouseEvent) => {
-          const r = card.getBoundingClientRect();
-          const rx = ((e.clientY - r.top) / r.height - 0.5) * -7;
-          const ry = ((e.clientX - r.left) / r.width - 0.5) * 7;
-          gsap.to(card, { rotateX: rx, rotateY: ry, duration: 0.35, transformPerspective: 800 });
-        };
-        const leave = () => gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.6, ease: 'elastic.out(1,.5)' });
-        card.addEventListener('mousemove', move);
-        card.addEventListener('mouseleave', leave);
-      });
-    }, rootRef);
-
-    /* konami code easter egg */
+  /* konami code easter egg */
+  useEffect(() => {
     let progress = 0;
     const onKey = (e: KeyboardEvent) => {
       const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
-      progress = key === KONAMI[progress] ? progress + 1 : (key === KONAMI[0] ? 1 : 0);
+      progress = key === KONAMI[progress] ? progress + 1 : key === KONAMI[0] ? 1 : 0;
       if (progress === KONAMI.length) {
         progress = 0;
         gameRef.current.play('oneUp');
         gameRef.current.addScore(3000);
-        gameRef.current.toast('KONAMI ACCEPTED · +3000 · 30 LIVES (WORTHLESS BUT IMPRESSIVE)');
-        for (let i = 0; i < 26; i++) {
+        gameRef.current.toast('CHEAT CODE ACCEPTED · +3000 · 30 LIVES (WORTHLESS BUT IMPRESSIVE)');
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        for (let i = 0; i < 24; i++) {
           const c = document.createElement('div');
           c.className = 'rain-coin';
           c.style.left = `${Math.random() * 100}vw`;
           c.style.animationDuration = `${1.2 + Math.random() * 1.6}s`;
           c.style.animationDelay = `${Math.random() * 0.8}s`;
           document.body.appendChild(c);
-          setTimeout(() => c.remove(), 3600);
+          window.setTimeout(() => c.remove(), 3800);
         }
       }
     };
     window.addEventListener('keydown', onKey);
-
-    return () => {
-      ctx.revert();
-      window.removeEventListener('keydown', onKey);
-    };
+    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   return (
-    <div ref={rootRef}>
+    <>
+      <a href="#main" className="skip-link">
+        Skip to content
+      </a>
       <HUD />
-      <main>
+      <main id="main">
         <Hero />
-
-        <div className="marquee" aria-hidden>
-          <div className="marquee-inner">
-            {MARQUEE.concat(MARQUEE).map((w, i) => (
-              <span key={i} className={i % 2 ? 'hl' : ''}>{w} ✦</span>
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[...MARQUEE, ...MARQUEE].map((w, i) => (
+              <span key={i} className={i % 2 ? 'hl' : ''}>
+                {w}
+                <i className="mq-dot" />
+              </span>
             ))}
           </div>
         </div>
-
+        <Play />
         <About />
         <Skills />
         <Projects />
-
-        <div style={{ background: 'var(--blue)', padding: '0 6vw 3rem', display: 'flex', gap: '1.4rem', justifyContent: 'center' }}>
-          <QuestionBlock />
-          <QuestionBlock />
-        </div>
-
+        <Trophies />
         <Journey />
         <Contact />
       </main>
-
-      <footer>
-        <span>© 2026 RAJ KOKATE </span>
-        <span className="kon">CHEAT CODE: <b>↑↑↓↓← →← →BA</b></span>
+      <footer className="footer">
+        <div className="wrap footer-inner">
+          <p>
+            © 2026 {PROFILE.name.toUpperCase()} · DESIGNED &amp; BUILT FROM SCRATCH
+          </p>
+          <p className="footer-cheat">
+            CHEAT CODE: <b>UP UP DOWN DOWN LEFT RIGHT LEFT RIGHT B A</b>
+          </p>
+          <a href="#top" className="footer-top">
+            BACK TO TOP
+          </a>
+        </div>
       </footer>
-    </div>
+    </>
   );
 }
 

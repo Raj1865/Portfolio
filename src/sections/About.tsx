@@ -1,57 +1,78 @@
-const STATS = [
-  { name: 'AI & PROMPT ENGINEERING', level: 92 },
-  { name: 'BACKEND ENGINEERING', level: 90 },
-  { name: 'PROBLEM SOLVING (DSA)', level: 88 },
-  { name: 'COFFEE → CODE CONVERSION', level: 100 },
-];
+import SectionHeader from '../components/SectionHeader';
+import { CHARACTER_SHEET, EDUCATION } from '../data/content';
+import SectionBg from '../components/SectionBg';
 
 export default function About() {
   return (
-    <section id="about">
-      <div className="section-tag reveal">WORLD 1-1 · PLAYER PROFILE</div>
-      <h2 className="title reveal">One player,<br />two <span className="hl">classes</span></h2>
-      <p className="subtitle reveal">
-        Most teams make AI engineers and full-stack devs fight over architecture.
-        I just argue with myself — and both sides win.
-      </p>
+    <section id="about" className="sec sec-paper" aria-labelledby="about-title">
+      <SectionBg variant="about" />
+      <div className="wrap">
+        <SectionHeader
+          id="about-title"
+          tag="WORLD 1 · PLAYER PROFILE"
+          title={
+            <>
+              Full-stack brain, <span className="hl">designer's eye</span>
+            </>
+          }
+          sub="I like owning things end to end: the API, the app, the model and the way it all feels in someone's hands."
+        />
 
-      <div className="about-grid">
-        <div className="acard reveal">
-          <span className="px" style={{ fontSize: '0.55rem', color: 'var(--red)' }}>CHARACTER BIO</span>
-          <h3 style={{ fontSize: '1.5rem', textTransform: 'uppercase', margin: '0.8rem 0' }}>
-            An AI engineer who codes. A dev who automates.
-          </h3>
-          <p style={{ fontSize: '1rem', lineHeight: 1.6, fontWeight: 500 }}>
-            I'm an IT student and software engineer diving deep into AI and
-            agentic systems — because the future isn't just about writing code,
-            it's about teaching machines to write it with you. I build backends
-            that scale, frontends that delight, and AI workflows that multiply
-            output. When I'm not shipping, I'm competing — sports on the field,
-            esports on the screen. The original PvP: observe quickly, react
-            faster, don't break anything.
-          </p>
-        </div>
+        <div className="about-grid">
+          <article className="card about-bio reveal">
+            <p className="card-kicker">CHARACTER BIO</p>
+            <h3 className="card-title">A builder who ships, a designer who cares.</h3>
+            <p>
+              I'm Raj, a final-year B.Tech Information Technology student at VIT Vellore. I've built REST backends on
+              Node.js and MongoDB, Android apps in Java, real-time dashboards on Firebase, and fine-tuned transformer
+              models for NLP.
+            </p>
+            <p>
+              As Design Head of the DLA Club I led the team behind its UI/UX, branding, event promotions and social
+              content, so I care as much about how software feels as how it works. I'm looking for a team where I can
+              ship fast, learn faster and own real problems.
+            </p>
+            <dl className="sheet">
+              {CHARACTER_SHEET.map((row) => (
+                <div key={row.k}>
+                  <dt>{row.k}</dt>
+                  <dd>{row.v}</dd>
+                </div>
+              ))}
+            </dl>
+          </article>
 
-        <div className="acard reveal">
-          <span className="px" style={{ fontSize: '0.55rem', color: 'var(--red)' }}>BASE STATS</span>
-          {STATS.map((s) => (
-            <div className="stat-row" key={s.name}>
-              <label><span>{s.name}</span><span data-count={s.level}>0%</span></label>
-              <div className="bar"><div className="fill" data-w={s.level} /></div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="acard reveal" style={{ marginTop: '2rem' }}>
-        <span className="px" style={{ fontSize: '0.55rem', color: 'var(--red)' }}>SAVE FILE · LOADED</span>
-        <div className="savefile" style={{ marginTop: '1rem', columns: 2, columnGap: '3rem' }}>
-          <div><span className="k">LOCATION —</span> Indore, India</div>
-          <div><span className="k">DEGREE —</span> B.Tech Information Technology</div>
-          <div><span className="k">CLASS —</span> AI Software Engineer</div>
-          <div><span className="k">STATUS —</span> Open to full-time roles</div>
-          <div><span className="k">SIDE QUESTS —</span> Sports & Esports</div>
-          <div><span className="k">WEAKNESS —</span> Says "one more game" too often</div>
+          <article className="card about-edu reveal">
+            <p className="card-kicker">SAVE POINTS · EDUCATION</p>
+            <ul className="edu-list">
+              {EDUCATION.map((e) => (
+                <li key={e.school}>
+                  <div className="edu-top">
+                    <div>
+                      <h3>{e.school}</h3>
+                      <p className="edu-detail">
+                        {e.detail} · {e.place}
+                      </p>
+                    </div>
+                    <span className="edu-when">{e.when}</span>
+                  </div>
+                  <div className="meter-row">
+                    <div
+                      className="meter"
+                      role="img"
+                      aria-label={`${e.detail}: ${e.score}${e.unit === '%' ? '%' : ' CGPA out of 10'}`}
+                    >
+                      <span className="meter-fill" style={{ '--w': `${e.pct}%` } as React.CSSProperties} />
+                    </div>
+                    <span className="meter-val">
+                      {e.score}
+                      <small>{e.unit === '%' ? '%' : ' CGPA'}</small>
+                    </span>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </article>
         </div>
       </div>
     </section>
