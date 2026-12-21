@@ -15,7 +15,6 @@ export default function Play() {
               Take a quick <span className="hl hl-yellow">break</span>
             </>
           }
-          sub="An endless runner I wrote from scratch on the HTML canvas. Fixed-timestep physics and a scaled logical world mean it plays the same on a phone, a laptop or a 144 Hz monitor."
         />
         <div className="reveal">
           <BonusStage />

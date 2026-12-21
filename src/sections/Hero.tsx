@@ -78,7 +78,7 @@ export default function Hero() {
           </h1>
           <p className="hero-sub reveal">
             Final-year IT engineer at <b>VIT Vellore</b> building across <b>full-stack</b>, <b>Android</b> and{' '}
-            <b>AI/ML</b>. Hackathon winner, published researcher and co-inventor on three Indian patent
+            <b>AI/ML</b>. Hackathon winner, published researcher and co-inventor on multiple Indian patent
             applications. This portfolio is a game, because I built it and couldn't help myself.
           </p>
           <div className="hero-btns reveal">

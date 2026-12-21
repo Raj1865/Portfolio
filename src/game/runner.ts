@@ -53,8 +53,10 @@ const JUMP_CUT = 520; // releasing early caps upward speed (min hop ≈ 52 units
 const COYOTE = 0.08;
 const BUFFER = 0.13;
 
+/* Every run starts at BASE_SPEED and speeds up steadily, topping out after about a minute. */
 const BASE_SPEED = 330;
-const SPEED_GAIN = 290;
+const SPEED_UP = 6; // world units/s gained each second
+const MAX_SPEED = 700; // still leaves time to react on the narrowest screen
 const INVULN = 1.4;
 const BEST_KEY = 'rajexe.best';
 
@@ -208,7 +210,7 @@ export function createRunner(canvas: HTMLCanvasElement, hooks: RunnerHooks): Run
   }
 
   const score = () => Math.floor(dist / 8) + coinScore;
-  const speed = () => BASE_SPEED + SPEED_GAIN * (1 - Math.exp(-t / 55));
+  const speed = () => Math.min(MAX_SPEED, BASE_SPEED + SPEED_UP * t);
 
   /* ---------------- sizing ---------------- */
   function resize() {

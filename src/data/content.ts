@@ -26,7 +26,7 @@ export const NAV = [
 export const HERO_STATS = [
   { value: '8.89', label: 'CGPA / 10' },
   { value: '1ST', label: 'HACKATHON' },
-  { value: '3', label: 'PATENTS' },
+  { value: 'MULTI', label: 'PATENTS' },
   { value: '2', label: 'ORACLE CERTS' },
 ];
 
@@ -111,21 +111,23 @@ export type Quest = {
 
 export const MAIN_QUESTS: Quest[] = [
   {
-    title: 'Academic Burnout Prediction',
-    subtitle: 'Full-stack AI/ML web + Android app',
+    title: 'Bond Beyond',
+    subtitle: 'Academic burnout early-warning app',
     badge: '1ST PLACE',
     badgeTone: 'gold',
     metric: { value: '1L', label: 'INR PRIZE POOL' },
     summary:
-      'Won 1st place at the Proctor-Proctee Hackathon, VIT 2026 with a system that predicts academic burnout in students before it hits.',
+      'Won 1st place at the Proctor-Proctee Hackathon, VIT 2026 with an app that warns students when their workload is heading towards burnout.',
     points: [
-      'Designed the end-to-end architecture: REST APIs, a MongoDB data layer and AI model integration.',
-      'Shipped a companion Android app alongside the web platform, all inside the hackathon clock.',
+      'Reads tasks, calendar events and marks, gives a burnout score out of 100 with the reasons, and projects it three weeks ahead.',
+      'Separate student, proctor and admin views: proctors see their students ranked by risk and can message them.',
+      'AI advice and a study assistant that never receive the student\'s name, email or roll number.',
+      'Shipped a companion Android app alongside the web platform.',
     ],
-    stack: ['Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'ML/AI API', 'Android'],
+    stack: ['Node.js', 'Express.js', 'MongoDB', 'JavaScript', 'Groq AI API', 'Android'],
     links: [
-      { label: 'Live demo', href: 'https://bond-beyond.onrender.com/' },
-      { label: 'GitHub', href: 'https://github.com/Raj1865/Burnout_Prediction' },
+      { label: 'Live app', href: 'https://bond-beyond-private.onrender.com/' },
+      { label: 'GitHub', href: 'https://github.com/Raj1865/BURNOUT-PREDICTION' },
     ],
   },
   {
@@ -250,7 +252,7 @@ export const JOURNEY = [
     when: '2026',
     level: 'LEVEL 4',
     title: 'Boss rush',
-    desc: 'Won the Proctor-Proctee Hackathon, presented research at ICISML 2026, co-invented three published patent applications, built ThermaFL and became an Oracle Certified Java SE 21 Professional.',
+    desc: 'Won the Proctor-Proctee Hackathon, presented research at ICISML 2026, co-invented multiple published patent applications, built ThermaFL and became an Oracle Certified Java SE 21 Professional.',
   },
   {
     when: '2027',
